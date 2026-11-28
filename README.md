@@ -36,11 +36,15 @@ Dashboard (static HTML) ──read-only eth_call / eth_getLogs (chunked ≤1000 
 | Explorer | https://explorer-test.qday.info |
 | tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
 | Gas token | tQDAY — web faucet https://faucet.qday.info (5 tQDAY / 24h / address) or Discord `/faucet` (1 tQDAY + 5 tUSD8) |
-| PaymentMandate | **PENDING LIVE DEPLOYMENT — see DEPLOYMENT.md** (funding + RPC blockers documented there, with the exact one-step unblock) |
+| PaymentMandate | `0xdE4915f4D072bA20dB01A1A7F6f92c1D8c5a0433` — **LIVE** (deployed 2026-11-28, tx `0x3aeac0d32fa4341c7b7f64c5e2c1d7ca439317bc1995c9a9010cbc7aa391511f`) |
 
 Aevum specifics handled: `evm_version = "shanghai"`, legacy (type-0) transactions in scripts/agent, `eth_getLogs` chunked to ≤1000 blocks in the dashboard.
 
-## Reproduce the demo (once deployed — see DEPLOYMENT.md)
+## Live run on Aevum (2026-11-28 — real transactions, explorer-verifiable)
+Mandate #1 on the live contract: per-pay cap 2.00 tUSD8 · total cap 4.00 · funded 4.00.
+Agent paid **2.00** (`0x7223b37f13cbee1adabc324fbbd69a367337ef8147a57be93d27406aad671d0f`) and **1.25** (`0xe781693d9805420cf6eff1c7ec96e16d7f4d84e3dffeab2f4d0206d8cd1a22d2`); a **2.50** attempt reverted `PerPaymentCapExceeded`; owner revoked (`0xd70fd116b56f1ea46a61cd251f8b8644618b3f05bc6ee029fe92f6a12c46c588`); a post-revoke **1.00** attempt reverted `MandateNotActive`; owner withdrew the unspent **0.75** (`0x80291b289d25c5e5d40db476f6ec9229ae4dea22e8cb624815612b8db14194ab`). Final state: spent 3.25, active = false. Full record: DEPLOYMENT.md. Live invoice sets: `agent/invoices-live.json`, `agent/invoices-live-after-revoke.json`.
+
+## Reproduce the demo (live contract above — see DEPLOYMENT.md)
 ```bash
 # contracts + tests
 forge test

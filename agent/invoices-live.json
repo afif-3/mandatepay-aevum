@@ -1,0 +1,1 @@
+[{"amount":"1.25","memo":"INV-L01 design work (live)","payee":"0x000000000000000000000000000000000000dEaD"},{"amount":"2.00","memo":"INV-L02 hosting (live)","payee":"0x000000000000000000000000000000000000bEEF"},{"amount":"2.50","memo":"INV-L03 OVER per-payment cap (2.00) - must revert on-chain","payee":"0x000000000000000000000000000000000000dEaD"}]

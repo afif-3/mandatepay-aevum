@@ -1,6 +1,6 @@
 # DoraHacks BUIDL submission — ready to paste (submit at https://dorahacks.io/hackathon/qday — BEFORE 11 Dec 2026 08:00 UTC)
 
-**⚠️ Before submitting: complete the live deployment in DEPLOYMENT.md (Discord /faucet for 0xd2Ab0D39d137187C21D93F43652F298f2e645Cb9, then run the deploy sequence from a network where https://rpc-test.qday.info answers), fill the contract address + live tx hashes below, and upload demo.mp4 to YouTube (unlisted) and paste its link.**
+**✅ LIVE ON AEVUM TESTNET — deployed and demoed end-to-end on 2026-11-28 (see DEPLOYMENT.md for the full tx record). Demo video: upload ~/workspace/aevum-qday/demo.mp4 (unlisted) and paste its link below.**
 
 ## Name
 MandatePay
@@ -13,7 +13,7 @@ Scoped payment mandates for AI agents: an agent that can pay your invoices in tU
 
 **What MandatePay does.** On QDay Aevum Testnet (chain 44005), an owner deposits tUSD8 into `PaymentMandate` and creates a mandate pinning ONE agent address to a per-payment cap, a total cap, and an expiry. The agent pays invoices via `pay(mandateId, to, amount, memo)`; the contract — not the agent — enforces every limit, reverting with named errors for over-cap, over-total, expired, revoked, or wrong-caller attempts. The owner can revoke instantly and withdraw unspent funds at any time. Every payment emits `PaymentExecuted`, a public on-chain audit trail rendered by our read-only dashboard with explorer links.
 
-**Demo flow (reproducible, see repo README + DEPLOYMENT.md).** Create mandate (per-pay cap 50 tUSD8, total cap 120, 7 days) → fund 200 → agent pays INV-001 12.50 ✅ and INV-002 30.00 ✅ → agent's 75.00 invoice reverts (PerPaymentCapExceeded) → owner revokes → agent's next payment reverts (MandateNotActive). A full local Shanghai rehearsal of this exact flow is in the repo (REHEARSAL_LOG.txt); live Aevum tx hashes: [FILL AFTER DEPLOYMENT].
+**Demo flow — EXECUTED LIVE on Aevum testnet, 2026-11-28.** Owner created mandate #1 (agent pinned, per-pay cap 2.00 tUSD8, total cap 4.00, 7-day expiry) and funded 4.00 tUSD8 → agent paid INV-L02 2.00 ✅ and INV-L01 1.25 ✅ → agent's 2.50 invoice reverted `PerPaymentCapExceeded(2.50, 2.00)` → owner revoked → agent's next payment reverted `MandateNotActive` → owner withdrew the unspent 0.75. Final on-chain state: spent 3.25, active = false. Every step carries an explorer-linked tx hash in DEPLOYMENT.md / README.md. (A full local Shanghai rehearsal of the same flow at 200 tUSD8 scale is in REHEARSAL_LOG.txt.)
 
 **How it maps to the judging criteria**
 1. UX/presentation — clean single-page dashboard: mandate terms, spent-vs-cap progress bar, status, payment history with explorer links; agent CLI prints tx hash + explorer link per invoice.
@@ -27,9 +27,9 @@ Scoped payment mandates for AI agents: an agent that can pay your invoices in tU
 
 ## Links / fields
 - GitHub repo: https://github.com/afif-3/mandatepay-aevum
-- Contract (Aevum testnet): [FILL AFTER DEPLOYMENT] — explorer: https://explorer-test.qday.info/address/[FILL]
-- Deploy tx: [FILL]
-- Demo payment txs: [FILL — pay INV-001, pay INV-002, revoke]
+- Contract (Aevum testnet): 0xdE4915f4D072bA20dB01A1A7F6f92c1D8c5a0433 — explorer: https://explorer-test.qday.info/address/0xdE4915f4D072bA20dB01A1A7F6f92c1D8c5a0433
+- Deploy tx: 0x3aeac0d32fa4341c7b7f64c5e2c1d7ca439317bc1995c9a9010cbc7aa391511f
+- Demo txs: createMandate 0x82fb612f144495ae4c67a3be167442e4b3e1e258e0eac873402d7751796bac8f · fund 0xbc3f896579f4d6c030272cd503475431905cd9010b3fae886a5646c86483b7cd · pay 2.00 0x7223b37f13cbee1adabc324fbbd69a367337ef8147a57be93d27406aad671d0f · pay 1.25 0xe781693d9805420cf6eff1c7ec96e16d7f4d84e3dffeab2f4d0206d8cd1a22d2 · revoke 0xd70fd116b56f1ea46a61cd251f8b8644618b3f05bc6ee029fe92f6a12c46c588 · withdraw 0x80291b289d25c5e5d40db476f6ec9229ae4dea22e8cb624815612b8db14194ab (over-cap 2.50 and post-revoke 1.00 attempts revert with named errors — proof in DEPLOYMENT.md)
 - tUSD8: 0x456569838f1d43009A91ebA4263147Afd7233483
 - Owner: 0xd2Ab0D39d137187C21D93F43652F298f2e645Cb9 · Agent: 0x5FE1CdF6D47eD4E0254286380094B234B53EAFFC
 - Demo video: [YouTube link — upload ~/workspace/aevum-qday/demo.mp4, see VIDEO.md]
