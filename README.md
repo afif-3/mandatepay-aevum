@@ -44,7 +44,7 @@ Aevum specifics handled: `evm_version = "shanghai"`, legacy (type-0) transaction
 Mandate #1 on the live contract: per-pay cap 2.00 tUSD8 · total cap 4.00 · funded 4.00.
 Agent paid **2.00** (`0x7223b37f13cbee1adabc324fbbd69a367337ef8147a57be93d27406aad671d0f`) and **1.25** (`0xe781693d9805420cf6eff1c7ec96e16d7f4d84e3dffeab2f4d0206d8cd1a22d2`); a **2.50** attempt reverted `PerPaymentCapExceeded`; owner revoked (`0xd70fd116b56f1ea46a61cd251f8b8644618b3f05bc6ee029fe92f6a12c46c588`); a post-revoke **1.00** attempt reverted `MandateNotActive`; owner withdrew the unspent **0.75** (`0x80291b289d25c5e5d40db476f6ec9229ae4dea22e8cb624815612b8db14194ab`). Final state: spent 3.25, active = false. Full record: DEPLOYMENT.md. Live invoice sets: `agent/invoices-live.json`, `agent/invoices-live-after-revoke.json`.
 
-**Demo video:** the video linked from the DoraHacks submission walks through this identical flow using the captured output of the local Shanghai rehearsal (REHEARSAL_LOG.txt, 200 tUSD8 scale). The run above is the live Aevum execution of the same steps — treat its explorer-linked hashes, not the video, as the on-chain proof.
+**Demo video:** the video linked from the DoraHacks submission is a rendered walkthrough of the LIVE Aevum run above — every transaction hash, amount and block number it shows is the real live record from DEPLOYMENT.md (it is a rendered explainer, not a screen capture). An earlier rehearsal cut exists for comparison; the local rehearsal itself is in REHEARSAL_LOG.txt.
 
 ## Reproduce the demo (live contract above — see DEPLOYMENT.md)
 ```bash
