@@ -35,5 +35,5 @@ Scoped payment mandates for AI agents: an agent that can pay your invoices in tU
 - Demo txs: createMandate 0x82fb612f144495ae4c67a3be167442e4b3e1e258e0eac873402d7751796bac8f · fund 0xbc3f896579f4d6c030272cd503475431905cd9010b3fae886a5646c86483b7cd · pay 2.00 0x7223b37f13cbee1adabc324fbbd69a367337ef8147a57be93d27406aad671d0f · pay 1.25 0xe781693d9805420cf6eff1c7ec96e16d7f4d84e3dffeab2f4d0206d8cd1a22d2 · revoke 0xd70fd116b56f1ea46a61cd251f8b8644618b3f05bc6ee029fe92f6a12c46c588 · withdraw 0x80291b289d25c5e5d40db476f6ec9229ae4dea22e8cb624815612b8db14194ab (over-cap 2.50 and post-revoke 1.00 attempts revert with named errors — proof in DEPLOYMENT.md)
 - tUSD8: 0x456569838f1d43009A91ebA4263147Afd7233483
 - Owner: 0xd2Ab0D39d137187C21D93F43652F298f2e645Cb9 · Agent: 0x5FE1CdF6D47eD4E0254286380094B234B53EAFFC
-- Demo video: [YouTube link — upload ~/workspace/aevum-qday/demo.mp4, see VIDEO.md] (video = rendered walkthrough of the LIVE run; every hash shown is the live record — see the disclosure note in the Description)
+- Demo video: https://www.youtube.com/watch?v=uNCFxd2Sdyg (unlisted, live cut) · BUIDL: https://dorahacks.io/build/52273 (submitted 2026-11-28, Under Review, track Invoice Payments) (video = rendered walkthrough of the LIVE run; every hash shown is the live record — see the disclosure note in the Description)
 - Team: solo — afif-3
