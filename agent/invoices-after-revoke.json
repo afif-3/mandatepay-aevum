@@ -1,0 +1,3 @@
+[
+  { "payee": "0x000000000000000000000000000000000000dEaD", "amount": "10.00", "memo": "INV-004 after revocation - must revert on-chain" }
+]

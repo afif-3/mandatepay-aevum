@@ -1,0 +1,25 @@
+=== MandatePay LOCAL REHEARSAL (Anvil Shanghai, mirrors Aevum) ===
+Owner: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Agent: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+MockUSD8 deployed: 0x5FbDB2315678afecb367f032d93F642f64180aa3  tx: 0xb79afb2026a649a6766cf4fe7890f33fea12932f963c17a6c7cbf9940b426df2
+PaymentMandate deployed: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512  tx: 0x64e5b07649258990b24740103a3d3c032fc4f3dbf9bedfe23037be656d908912
+mint 1000 tUSD8 tx: 0x04b93c4266968639a53433fd427fd48dc1c8f5bbf84acbe38fd39709d4c79bc9
+createMandate (per-pay cap 50, total cap 120, +7d) tx: 0xc82f8db07217e6311c3f6cfcd104edb75463ac99629c8a59e45f48a7fcbd97c5
+approve tx: 0xab32d47cd3e2414f9014dbcd87b171b4c4f9985736a0edbbb5a865567f0d30bf
+fund mandate with 200 tUSD8 tx: 0x9c924f762e82ed2440ae8f4f9bb5a05f64ed99cdec3e598669b80537753742e5
+
+Agent paying 12.50 tUSD8 -> 0x000000000000000000000000000000000000dEaD "INV-001 design work"
+  PAID tx: 0x7d471a89fb98887fc1f0e7a5ade185e7b23b0e6add90b17996e80c3004dba565
+
+Agent paying 30.00 tUSD8 -> 0x000000000000000000000000000000000000bEEF "INV-002 hosting November"
+  PAID tx: 0x7e024685746ec2651b56b66fc46f5a5ab41fd3651d084c2cf489d37bc41cbe6e
+
+Agent paying 75.00 tUSD8 -> 0x000000000000000000000000000000000000dEaD "INV-003 OVER per-payment cap (50) - must revert on-chain"
+  REVERTED on-chain: execution reverted (unknown custom error)
+
+Owner revoke tx: 0x831c1c6995fe34a1b22126250e7d8e51eb1eacc5c7c993b81b751f3c8808af3b
+Agent paying 10.00 tUSD8 -> 0x000000000000000000000000000000000000dEaD "INV-004 after revocation - must revert on-chain"
+  REVERTED on-chain: execution reverted (unknown custom error)
+
+Final mandate state: spent=42.5 funded=200.0 active=false
+=== REHEARSAL COMPLETE ===

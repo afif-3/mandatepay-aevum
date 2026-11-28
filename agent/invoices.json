@@ -1,0 +1,5 @@
+[
+  { "payee": "0x000000000000000000000000000000000000dEaD", "amount": "12.50", "memo": "INV-001 design work" },
+  { "payee": "0x000000000000000000000000000000000000bEEF", "amount": "30.00", "memo": "INV-002 hosting November" },
+  { "payee": "0x000000000000000000000000000000000000dEaD", "amount": "75.00", "memo": "INV-003 OVER per-payment cap (50) - must revert on-chain" }
+]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandatePay — Aevum Dashboard</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#e8ecf8} .card{background:#151b31;border:1px solid #2a3352;border-radius:12px;padding:1rem 1.25rem;margin:1rem 0} a{color:#7db4ff} table{width:100%;border-collapse:collapse} td,th{padding:.4rem;border-bottom:1px solid #2a3352;text-align:left} .ok{color:#5ee08a}.bad{color:#ff7d7d} input{background:#0b1020;color:#fff;border:1px solid #2a3352;border-radius:8px;padding:.5rem;width:420px;max-width:90%}</style></head>
+<body>
+<h1>MandatePay</h1>
+<p>Scoped payment mandates for AI agents — live on QDay Aevum Testnet (chain 44005). Read-only: this page talks straight to the Aevum RPC, no backend, no wallet needed.</p>
+<div class="card"><label>Mandate contract address<br><input id="addr" placeholder="0x… (set after deployment — see DEPLOYMENT.md)"></label> <button id="load">Load</button>
+<p id="status">Enter the deployed PaymentMandate address and click Load.</p></div>
+<div class="card" id="mandateCard" style="display:none"><h2>Mandate #<span id="mid">1</span></h2><div id="mandate"></div>
+<p>Spent vs total cap: <progress id="bar" max="100" value="0" style="width:100%"></progress></p></div>
+<div class="card" id="historyCard" style="display:none"><h2>Payment history (PaymentExecuted events — the on-chain audit trail)</h2><table><thead><tr><th>Payee</th><th>Amount (tUSD8)</th><th>Memo</th><th>Time</th><th>Tx</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script type="module">
+import { ethers } from "https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js";
+const RPC="https://rpc-test.qday.info", EXPLORER="https://explorer-test.qday.info";
+const ABI=["function getMandate(uint256) view returns (tuple(address owner,address agent,uint256 perPaymentCap,uint256 totalCap,uint256 expiresAt,uint256 spent,uint256 funded,bool active))","event PaymentExecuted(uint256 indexed mandateId, address indexed to, uint256 amount, string memo, uint256 timestamp)"];
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search); if(q.get("contract")) $("addr").value=q.get("contract");
+$("load").onclick=async()=>{
+  const addr=$("addr").value.trim(); $("status").textContent="Loading from Aevum RPC…";
+  try{
+    const p=new ethers.JsonRpcProvider(RPC); const c=new ethers.Contract(addr,ABI,p);
+    const m=await c.getMandate(1);
+    $("mandateCard").style.display="block";
+    $("mandate").innerHTML=`Owner: ${m.owner}<br>Agent (pinned): ${m.agent}<br>Per-payment cap: ${ethers.formatUnits(m.perPaymentCap,6)} tUSD8<br>Total cap: ${ethers.formatUnits(m.totalCap,6)} tUSD8<br>Spent: ${ethers.formatUnits(m.spent,6)} tUSD8<br>Funded: ${ethers.formatUnits(m.funded,6)} tUSD8<br>Expires: ${new Date(Number(m.expiresAt)*1000).toUTCString()}<br>Status: <span class="${m.active?'ok':'bad'}">${m.active?'ACTIVE':'REVOKED / INACTIVE'}</span><br><a href="${EXPLORER}/address/${addr}" target="_blank">View contract on explorer</a>`;
+    $("bar").value = m.totalCap>0n ? Number(m.spent*100n/m.totalCap) : 0;
+    // Aevum eth_getLogs limit is 1000 blocks — chunk from latest backwards in 1000-block windows (demo deployments are recent; scan last 20000 blocks)
+    const latest=await p.getBlockNumber(); const rows=[];
+    for(let end=latest; end>Math.max(0,latest-20000); end-=1000){
+      const from=Math.max(0,end-999);
+      const logs=await c.queryFilter(c.filters.PaymentExecuted(1), from, end).catch(()=>[]);
+      for(const l of logs) rows.push(l);
+      if(rows.length) break;
+    }
+    $("historyCard").style.display="block";
+    $("rows").innerHTML=rows.sort((a,b)=>a.blockNumber-b.blockNumber).map(l=>`<tr><td>${l.args.to}</td><td>${ethers.formatUnits(l.args.amount,6)}</td><td>${l.args.memo}</td><td>${new Date(Number(l.args.timestamp)*1000).toUTCString()}</td><td><a href="${EXPLORER}/tx/${l.transactionHash}" target="_blank">${l.transactionHash.slice(0,10)}…</a></td></tr>`).join("")||'<tr><td colspan="5">No payments yet.</td></tr>';
+    $("status").innerHTML='<span class="ok">Loaded live from chain 44005.</span>';
+  }catch(e){ $("status").innerHTML='<span class="bad">Load failed: '+(e.shortMessage||e.message)+'</span>'; }
+};
+if($("addr").value) $("load").click();
+</script></body></html>
